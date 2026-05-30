@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gender Detection</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+    <div class="brand">
+      <h1>Gender Detection</h1>
+      <p>Enter a first name and get a gender prediction from the trained model.</p>
+    </div>
+    <form method="POST">
+      <input type="text" name="name" placeholder="Enter first name" required>
+      <button type="submit">Predict</button>
+    </form>
+    {% if prediction %}
+      <div class="result success">
+        <strong>Predicted Gender:</strong> {{ prediction }}
+      </div>
+    {% elif message %}
+      <div class="result info">{{ message }}</div>
+    {% endif %}
+    <div class="hint">
+      Open this page from another device using the server's IP address:
+      <code>http://&lt;server-ip&gt;:5000</code>
+    </div>
+  </div>
+</body>
+</html>
